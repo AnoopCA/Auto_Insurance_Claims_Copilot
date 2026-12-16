@@ -2,7 +2,7 @@ AUTO INSURANCE CLAIM PROCESSING WORKFLOW
 
 1. FNOL INTAKE
 
-Receive Email / Web Submission / Phone FNOL
+Receive Email / Web Submission
 ↓
 Extract:
 
@@ -18,17 +18,27 @@ Extract:
 Policy Found?
 ├── No
 │     ↓
-│  Request Missing Information
+│  Human Review
 │     ↓
-│  Wait for Response
-│     ↓
-│  Reprocess Submission
-│
+│     Policy Found?
+│     ├── No
+│     │     ↓
+│     │  Request Missing Information
+│     │     ↓
+│     |  Wait for Response
+│     |     ↓
+│     |  Reprocess Submission
+│     │
+│     └── Yes
+│           ↓
+│         Create Claim
+│         Generate Claim Number
+│         Create Initial Claim Record
 └── Yes
-↓
-Create Claim
-Generate Claim Number
-Create Initial Claim Record
+      ↓
+    Create Claim
+    Generate Claim Number
+    Create Initial Claim Record
 
 ---
 
